@@ -359,22 +359,22 @@ function initRSVPForm() {
 // }
 
 // Устанавливаем начальную высоту
-setMobileHeroHeight();
+// setMobileHeroHeight();
 
 // Слушаем только событие resize, но с debounce
-let resizeTimeout;
-window.addEventListener('resize', function() {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(setMobileHeroHeight, 100);
-});
+// let resizeTimeout;
+// window.addEventListener('resize', function() {
+//     clearTimeout(resizeTimeout);
+//     resizeTimeout = setTimeout(setMobileHeroHeight, 100);
+// });
 
-// Слушаем orientationchange
-window.addEventListener('orientationchange', function() {
-    setTimeout(setMobileHeroHeight, 50);
-});
+// // Слушаем orientationchange
+// window.addEventListener('orientationchange', function() {
+//     setTimeout(setMobileHeroHeight, 50);
+// });
 
 // Также слушаем scroll, чтобы корректировать при скрытии/показе адресной строки
-let ticking = false;
+// let ticking = false;
 // window.addEventListener('scroll', function() {
 //     if (!ticking) {
 //         requestAnimationFrame(function() {
