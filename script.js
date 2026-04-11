@@ -342,16 +342,54 @@ function initRSVPForm() {
     });
 }
 
-// Исправление для мобильного viewport
-function setMobileHeroHeight() {
-    const hero = document.querySelector('.hero');
-    if (!hero) return;
+// Исправление для мобильного viewport - использование CSS dvh вместо JS
+// function setMobileHeroHeight() {
+//     const hero = document.querySelector('.hero');
+//     if (!hero) return;
     
-    const vh = window.innerHeight;
-    hero.style.height = vh + 'px';
-    hero.style.minHeight = vh + 'px';
-}
+//     // Используем CSS переменную для поддержки старых браузеров
+//     const vh = window.innerHeight * 0.01;
+//     document.documentElement.style.setProperty('--vh', `${vh}px`);
+    
+//     // Для старых браузеров, которые не поддерживают dvh
+//     if (!CSS.supports('height', '100dvh')) {
+//         hero.style.height = `${window.innerHeight}px`;
+//         hero.style.minHeight = `${window.innerHeight}px`;
+//     }
+// }
 
+// Устанавливаем начальную высоту
 setMobileHeroHeight();
-window.addEventListener('resize', setMobileHeroHeight);
-window.addEventListener('orientationchange', () => setTimeout(setMobileHeroHeight, 100));
+
+// Слушаем только событие resize, но с debounce
+let resizeTimeout;
+window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(setMobileHeroHeight, 100);
+});
+
+// Слушаем orientationchange
+window.addEventListener('orientationchange', function() {
+    setTimeout(setMobileHeroHeight, 50);
+});
+
+// Также слушаем scroll, чтобы корректировать при скрытии/показе адресной строки
+let ticking = false;
+// window.addEventListener('scroll', function() {
+//     if (!ticking) {
+//         requestAnimationFrame(function() {
+//             // Обновляем только если сильно изменилась высота
+//             const currentHeight = window.innerHeight;
+//             const hero = document.querySelector('.hero');
+//             if (hero && Math.abs(hero.offsetHeight - currentHeight) > 50) {
+//                 setMobileHeroHeight();
+//             }
+//             ticking = false;
+//         });
+//         ticking = true;
+//     }
+// });
+
+// setMobileHeroHeight();
+// window.addEventListener('resize', setMobileHeroHeight);
+// window.addEventListener('orientationchange', () => setTimeout(setMobileHeroHeight, 100));
