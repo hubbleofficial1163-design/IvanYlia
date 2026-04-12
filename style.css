@@ -18,9 +18,8 @@ body {
 /* Hero секция - СВЕТЛЫЙ ФОН */
 .hero {
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     min-height: 100svh;
-    min-height: 100dvh;
     position: relative;
     display: flex;
     align-items: flex-start;
@@ -29,13 +28,12 @@ body {
     color: #5c151b;
     text-align: center;
     overflow: hidden;
-    transition: height 0.1s ease;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
-    padding-top: 20dvh;
+    padding-top: 20svh;
     padding-left: 20px;
     padding-right: 20px;
     width: 100%;
@@ -995,7 +993,7 @@ a,
 
     /* Hero секция */
     .hero-content {
-        padding-top: 12dvh;
+        padding-top: 12svh;
     }
 
     .subtitle {
